@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: employee-api
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/restful_api_3th
+    username: postgres
+    password: 112233
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+media:
+  location: ./uploads
+  client-url: /media
+  base-url: http://localhost:1280
+
+server:
+  port: 1280
