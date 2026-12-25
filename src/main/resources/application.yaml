@@ -7,6 +7,7 @@ spring:
       max-file-size: 5MB
       max-request-size: 25MB
 
+
   datasource:
     url: jdbc:postgresql://localhost:5433/restful_api_3th
     username: postgres
@@ -17,10 +18,16 @@ spring:
       ddl-auto: update
     show-sql: true
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/employee
+
 media:
   location: ./uploads
   client-url: /media
   base-url: http://localhost:1280
 
 server:
-  port: 1280
+  port: 1212
