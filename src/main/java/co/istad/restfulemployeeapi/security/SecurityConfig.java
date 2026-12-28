@@ -54,7 +54,7 @@ public class SecurityConfig {
         UserDetails admin = User.builder()
                 .username("admin")
                 .password(encoder().encode("admin123"))
-                .roles("ADMIN", "USER")
+                .roles("ADMIN", "ADMIN_EMPLOYEE", "USER")
                 .build();
 
         UserDetails user1 = User.builder()
@@ -88,18 +88,18 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/media/**"
                         ).permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/v1/employees/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/departments/**").hasAnyRole("ADMIN", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/departments/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/departments/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/v1/departments/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/medias/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/medias/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
                         .anyRequest().authenticated()
         );
 
