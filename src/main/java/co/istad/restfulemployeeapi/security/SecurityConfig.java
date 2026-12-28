@@ -89,17 +89,9 @@ public class SecurityConfig {
                                 "/media/**"
                         ).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+//                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.DELETE, "/api/v1/departments/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/medias/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/medias/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
                         .anyRequest().authenticated()
         );
 
