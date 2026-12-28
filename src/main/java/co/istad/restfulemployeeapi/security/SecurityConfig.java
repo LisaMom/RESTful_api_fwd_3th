@@ -68,41 +68,39 @@ public class SecurityConfig {
         userDetailsManager.createUser(user1);
 
         return userDetailsManager;
-
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http.cors(Customizer.withDefaults());
         http.csrf(csrf -> csrf.disable());
 
         http.sessionManagement(
-                session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
+                session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         );
 
         http.authorizeHttpRequests(
-                request ->
-                        request
-                                .requestMatchers(
-                                        "/swagger-ui/index.html/**",
-                                        "/swagger-ui/**",
-                                        "/v3/api-docs/**",
-                                        "/media/**").permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "USER")
-                                .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/v1/departments/**").hasAnyRole("ADMIN", "USER")
-                                .requestMatchers(HttpMethod.POST, "/api/v1/departments/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.PUT, "/api/v1/departments/**").hasRole("ADMIN")
-                                .requestMatchers(HttpMethod.GET, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
-                                .requestMatchers(HttpMethod.POST, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
-                                .anyRequest().authenticated()
+                request -> request
+                        .requestMatchers(
+                                "/swagger-ui/index.html/**",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/media/**"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/employees/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/employees/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/departments/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/departments/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/departments/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/departments/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/medias/**").hasAnyRole("ADMIN", "USER")
+                        .anyRequest().authenticated()
         );
 
         http.oauth2ResourceServer(
@@ -114,7 +112,6 @@ public class SecurityConfig {
         http.httpBasic(Customizer.withDefaults());
 
         return http.build();
-
     }
 
     @Bean
@@ -138,7 +135,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000", "http://localhost:5173"));
+        config.setAllowedOrigins(List.of(
+                "https://fwd-3th-v2-wk8h.vercel.app",
+                "http://localhost:3000",
+                "http://localhost:5173"
+        ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
@@ -147,5 +148,4 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", config);
         return source;
     }
-
 }
