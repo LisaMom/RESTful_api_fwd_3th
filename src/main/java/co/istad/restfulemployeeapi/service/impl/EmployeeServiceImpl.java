@@ -120,7 +120,10 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         checkIdExists(id);
 
-        employeeRepository.updateEmployeeStatus(id, status);
+//        employeeRepository.updateEmployeeStatus(id, status);
+
+        Employee emp = getById(id);
+        emp.setIsActive(status);
     }
 
     @Override

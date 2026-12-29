@@ -57,4 +57,12 @@ public class Employee {
     )
     private Department department;
 
+    @OneToOne
+    @JoinColumn(
+            name = "user_profile_id",
+            referencedColumnName = "id",
+            unique = true
+    )
+    private UserProfile userProfile;
+
 }

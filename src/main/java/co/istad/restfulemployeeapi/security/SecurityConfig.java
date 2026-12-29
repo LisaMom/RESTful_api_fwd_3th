@@ -88,6 +88,11 @@ public class SecurityConfig {
                                 "/v3/api-docs/**",
                                 "/media/**"
                         ).permitAll()
+
+                        // ---- User profile (new) ----
+                        .requestMatchers("/api/v1/users/me").authenticated()
+                        .requestMatchers("/api/v1/users/**").hasRole("ADMIN")
+
                         .requestMatchers(HttpMethod.GET, "/api/v1/employees").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
 //                        .requestMatchers(HttpMethod.GET, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE")
                         .requestMatchers(HttpMethod.POST, "/api/v1/employees/**").hasAnyRole("ADMIN", "ADMIN_EMPLOYEE", "USER")
